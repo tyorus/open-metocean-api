@@ -16,8 +16,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         title=resolved.app_name,
         version=__version__,
         description=(
-            "Provider-independent metocean API. "
-            "Current release exposes health endpoints only."
+            "Provider-independent metocean API. Current release exposes health endpoints only."
         ),
     )
     app.state.settings = resolved
