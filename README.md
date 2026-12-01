@@ -26,7 +26,9 @@ The repository includes a runnable FastAPI foundation with health endpoints, a t
 
 Not implemented yet: provider integrations, tide prediction APIs, scientific processing endpoints, persistence, authentication, or deployment.
 
-A project source-code license has **not** been finalized yet. Upstream dataset and API terms remain those of their publishers.
+Original project source code is licensed under the [GNU Affero General Public License v3.0 or later](LICENSE) (**AGPL-3.0-or-later**).
+
+Upstream dataset and API terms remain those of their publishers and are separate from the AGPL.
 
 ## Local development
 
@@ -68,6 +70,7 @@ Package-level technical README (source layout + Mermaid workflows): **[src/open_
 | Contributing | [CONTRIBUTING.md](CONTRIBUTING.md) |
 | Security reporting | [SECURITY.md](SECURITY.md) |
 | Agent instructions | [AGENTS.md](AGENTS.md) |
+| License | [LICENSE](LICENSE) (AGPL-3.0-or-later) |
 
 ## Contributing
 

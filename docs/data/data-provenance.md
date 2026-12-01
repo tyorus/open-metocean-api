@@ -26,4 +26,4 @@ Every public series should carry enough metadata for a consumer to know **where 
 
 ## Licensing honesty
 
-This repository does **not** yet include an approved `LICENSE` file for project source code. Third-party dataset licenses remain those of their publishers. See the [provider catalog](provider-catalog.md) for researched caveats and unresolved items.
+Project source code is **AGPL-3.0-or-later** (see the repository `LICENSE`). Third-party dataset and API licenses remain those of their publishers and are separate from the AGPL. See the [provider catalog](provider-catalog.md) for researched caveats and unresolved items.

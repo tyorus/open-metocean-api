@@ -77,8 +77,8 @@ Planned tools: Ruff, Pyright, Pytest. Exact commands will be documented with the
 
 ## Licensing
 
-- Project source-code license is **not finalized**; there is no `LICENSE` file yet
-- Do not relicense upstream data under a future project license by assumption
+- Project source code is **AGPL-3.0-or-later** (see [LICENSE](LICENSE))
+- Do not relicense upstream data under the project license by assumption
 - Submit only work you have the right to contribute
 - Identify third-party content, datasets, and copied text in PRs
 - No CLA/DCO is required unless maintainers adopt one later

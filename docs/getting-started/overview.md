@@ -54,7 +54,7 @@ pytest
 | Runnable FastAPI health app | Present |
 | Live provider integrations | Not present |
 | Tide prediction HTTP API | Not present |
-| Approved software license file | Not present |
+| Software license | AGPL-3.0-or-later (`LICENSE`) |
 
 ## Suggested reading order
 

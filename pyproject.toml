@@ -8,6 +8,7 @@ version = "0.1.0"
 description = "Unified, provider-independent metocean API foundation"
 readme = "README.md"
 requires-python = ">=3.12"
+license = "AGPL-3.0-or-later"
 authors = [{ name = "Open Metocean API contributors" }]
 dependencies = [
   "fastapi>=0.115.0",

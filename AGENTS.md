@@ -54,7 +54,6 @@ If instructions conflict, **stop and report the conflict**.
 - Claim tests passed without running them
 - Claim licensing was verified without evidence
 - Deploy, publish, merge, or incur costs without authorization
-- Create a `LICENSE` file without explicit owner authorization
 - Represent AI as a human author or reviewer
 
 ## Skills

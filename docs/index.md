@@ -37,3 +37,6 @@ Not implemented:
 - [CONTRIBUTING](../CONTRIBUTING.md)
 - [SECURITY](../SECURITY.md)
 - [AGENTS](../AGENTS.md)
+- [LICENSE](../LICENSE) (AGPL-3.0-or-later)
+
+License: original source code is **AGPL-3.0-or-later** (repository `LICENSE`). Upstream data/API terms remain separate.
