@@ -53,5 +53,10 @@ Thumbs.db
 *.log
 .cache/
 
+# Documentation site build (Zensical)
+site/
+.zensical/
+.cache/plugin/
+
 src/dev-plan.md
 docs/analysis.md

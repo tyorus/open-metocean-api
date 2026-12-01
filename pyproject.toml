@@ -24,9 +24,14 @@ dev = [
   "ruff>=0.8.0",
   "pyright>=1.1.390",
 ]
+docs = [
+  "zensical>=0.1.4",
+  "mkdocstrings-python>=2.0.11",
+]
 
 [project.urls]
-Documentation = "docs/index.md"
+Documentation = "https://tyorus.github.io/open-metocean-api/"
+Repository = "https://github.com/tyorus/open-metocean-api"
 
 [tool.setuptools.packages.find]
 where = ["src"]

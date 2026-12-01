@@ -27,4 +27,4 @@ Document and implement:
 - Fail closed on unresolved licensing for the intended use
 - Add tests with mocked fixtures; do not commit huge restricted datasets without clearance
 
-See also the [provider catalog](../data/provider-catalog.md) and root [CONTRIBUTING.md](../../CONTRIBUTING.md).
+See also the [provider catalog](../data/provider-catalog.md) and root [CONTRIBUTING.md](https://github.com/tyorus/open-metocean-api/blob/main/CONTRIBUTING.md).

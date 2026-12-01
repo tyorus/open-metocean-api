@@ -9,8 +9,8 @@ You can:
 - Install the package in editable mode
 - Run the FastAPI app locally
 - Call health endpoints and inspect OpenAPI
-- Read the technical design documentation under [`docs/`](../index.md)
-- Review contribution expectations in [`CONTRIBUTING.md`](../../CONTRIBUTING.md)
+- Read the technical design documentation under [`docs/`](../index.md) or the published site at https://tyorus.github.io/open-metocean-api/
+- Review contribution expectations in [`CONTRIBUTING.md`](https://github.com/tyorus/open-metocean-api/blob/main/CONTRIBUTING.md)
 
 You cannot yet call live tide prediction, observation, or provider-backed data APIs from this repository—those integrations are not implemented.
 
@@ -23,11 +23,20 @@ python -m pip install -e ".[dev]"
 uvicorn open_metocean_api.main:app --reload
 ```
 
-Useful URLs:
+Useful URLs (local API process):
 
-- http://127.0.0.1:8000/health
-- http://127.0.0.1:8000/api/v1/health
-- http://127.0.0.1:8000/docs
+- Health: http://127.0.0.1:8000/health
+- Versioned health: http://127.0.0.1:8000/api/v1/health
+- Interactive OpenAPI (FastAPI): http://127.0.0.1:8000/docs
+
+Project documentation site (GitHub Pages): https://tyorus.github.io/open-metocean-api/
+
+Preview docs locally:
+
+```bash
+python -m pip install -e ".[docs]"
+zensical serve
+```
 
 ```bash
 ruff check .
@@ -50,6 +59,7 @@ pytest
 | Capability | Status in this repository |
 |---|---|
 | Design documentation | Present |
+| Published docs site (GitHub Pages / Zensical) | Present |
 | Contribution / security / agent guidance | Present |
 | Runnable FastAPI health app | Present |
 | Live provider integrations | Not present |
@@ -62,4 +72,4 @@ pytest
 2. [Scientific data model](../data/scientific-data-model.md)
 3. [Provider catalog](../data/provider-catalog.md)
 4. [API conventions](../api/conventions.md)
-5. [Contributing](../../CONTRIBUTING.md)
+5. [Contributing](https://github.com/tyorus/open-metocean-api/blob/main/CONTRIBUTING.md)

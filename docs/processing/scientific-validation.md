@@ -23,4 +23,4 @@
 - Claiming chart-datum equivalence without an authoritative transform
 - Treating Indonesia-focused marketing claims as scientific validation
 
-Authoritative references and primary provider manuals should back scientific assertions. AI-generated explanations are not sufficient without source checks ([CONTRIBUTING](../../CONTRIBUTING.md)).
+Authoritative references and primary provider manuals should back scientific assertions. AI-generated explanations are not sufficient without source checks ([CONTRIBUTING](https://github.com/tyorus/open-metocean-api/blob/main/CONTRIBUTING.md)).

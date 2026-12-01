@@ -43,7 +43,7 @@ Then open:
 
 - Health: http://127.0.0.1:8000/health
 - Versioned health: http://127.0.0.1:8000/api/v1/health
-- OpenAPI: http://127.0.0.1:8000/docs
+- Interactive OpenAPI (FastAPI Swagger UI): http://127.0.0.1:8000/docs
 
 Quality checks:
 
@@ -58,8 +58,21 @@ Optional environment variables are listed in [`.env.example`](.env.example). Do 
 
 ## Documentation
 
-Start here: **[docs/index.md](docs/index.md)**  
-Package-level technical README (source layout + Mermaid workflows): **[src/open_metocean_api/README.md](src/open_metocean_api/README.md)**
+Published site (GitHub Pages, built with Zensical): **https://tyorus.github.io/open-metocean-api/**
+
+That site hosts the Markdown guides under `docs/` plus a generated Python API reference from `src/`. It is separate from FastAPI’s interactive OpenAPI UI at `/docs` on a running API process.
+
+Sources in this repository:
+
+- Docs home: **[docs/index.md](docs/index.md)**
+- Package-level technical README: **[src/open_metocean_api/README.md](src/open_metocean_api/README.md)**
+
+Preview the static site locally:
+
+```bash
+python -m pip install -e ".[docs]"
+zensical serve
+```
 
 | Topic | Link |
 |---|---|
