@@ -90,3 +90,5 @@ See [SECURITY.md](SECURITY.md). Do not publish exploit details before maintainer
 ## Agents
 
 Coding agents should follow [AGENTS.md](AGENTS.md). Optional skills: [`.agents/skills/`](.agents/skills/).
+
+Before creating or modifying documentation, classify it as public or private under the Documentation Governance and Publication Policy in [AGENTS.md](AGENTS.md). Private project documents (phase reports, owner reviews, internal roadmaps) must not be committed here or published through the documentation site; excluding a file from the site does not make it private.
