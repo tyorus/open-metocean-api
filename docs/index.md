@@ -31,9 +31,7 @@ Not implemented:
 | [Data](data/scientific-data-model.md) | Canonical model, provenance, quality, [provider catalog](data/provider-catalog.md), [source inventory](data/source-inventory.md), [licensing](data/licensing-and-redistribution.md), [Indonesia/SEA](data/indonesia-southeast-asia-coverage.md) |
 | [Processing](processing/overview.md) | Normalization and scientific validation principles |
 | [API](api/overview.md) | HTTP conventions and resource shapes |
-| [Architecture decisions](adr/README.md) | ADRs 0001–0012 |
-| [Implementation roadmap](project/implementation-roadmap.md) | Dependency-aware technical sequence |
-| [Development](development/testing.md) | Testing, [provider development](development/provider-development.md), [UHSLC acquisition](development/uhslc-acquisition.md) |
+| Repository-only documentation | Architecture decision records (ADRs 0001–0012) and contributor/development guides (testing, provider development, UHSLC/EOT20 acquisition) are maintained in the repository under `docs/adr/` and `docs/development/` and are not part of this website. Internal project reports and roadmaps are private maintainer documents and are not published. |
 
 ## Published documentation site
 

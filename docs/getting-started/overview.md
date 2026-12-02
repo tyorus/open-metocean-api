@@ -27,7 +27,7 @@ open-metocean seed-stations
 uvicorn open_metocean_api.main:app --reload
 ```
 
-Acquire observations (network) before querying the observations API — see [UHSLC acquisition](../development/uhslc-acquisition.md).
+Acquire observations (network) before querying the observations API with `open-metocean acquire-uhslc` (full acquisition guide: `docs/development/uhslc-acquisition.md` in the repository).
 
 Useful URLs (local API process):
 
@@ -57,7 +57,7 @@ pytest
 - Python 3.12+, FastAPI, Pydantic v2, HTTPX
 - SQLAlchemy + PostgreSQL catalog; Alembic migrations
 - Parquet (PyArrow) for station observation series on local disk
-- NumPy / Xarray / NetCDF / Zarr when grid/model workloads are introduced; Dask only when justified ([ADR 0006](../adr/0006-scientific-array-stack.md), [ADR 0012](../adr/0012-storage-processing-zero-cost.md))
+- NumPy / Xarray / NetCDF / Zarr when grid/model workloads are introduced; Dask only when justified (repository ADRs 0006 and 0012, in `docs/adr/`)
 - Pytest, Ruff, and Pyright
 
 ## Capability matrix
@@ -76,10 +76,9 @@ pytest
 ## Suggested reading order
 
 1. [Architecture overview](../architecture/overview.md)
-2. [UHSLC acquisition](../development/uhslc-acquisition.md)
+2. UHSLC acquisition guide (`docs/development/uhslc-acquisition.md` in the repository)
 3. [Scientific data model](../data/scientific-data-model.md)
 4. [Provider catalog](../data/provider-catalog.md) / [source inventory](../data/source-inventory.md)
 5. [Storage and processing](../architecture/storage-and-processing.md)
 6. [API conventions](../api/conventions.md)
-7. [Implementation roadmap](../project/implementation-roadmap.md)
-8. [Contributing](https://github.com/tyorus/open-metocean-api/blob/main/CONTRIBUTING.md)
+7. [Contributing](https://github.com/tyorus/open-metocean-api/blob/main/CONTRIBUTING.md)

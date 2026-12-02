@@ -5,7 +5,7 @@
 
 The public API should expose a **provider-independent** scientific model. Adapters translate upstream payloads into this model. Fundamentally different measurements must **not** be merged into a single generic “sea level” series.
 
-Related: [provenance](data-provenance.md), [quality](data-quality.md), [ADR 0011](../adr/0011-product-kind-honesty.md).
+Related: [provenance](data-provenance.md), [quality](data-quality.md), repository ADR 0011 on product-kind honesty (in `docs/adr/`).
 
 ## Design principles
 

@@ -4,7 +4,7 @@
 **Implementation status:** R2-A implements local Parquet station observations + PostgreSQL catalog. Grid/Zarr/Dask paths remain design-only.  
 **Constraint:** Initial operating cost strictly **$0** (no paid cloud, PAYG, or trials that may incur charges)
 
-This page describes how Open Metocean API should **acquire, process, store, and serve** large scientific datasets without loading entire global archives into memory. It complements [processing overview](../processing/overview.md) and [architecture overview](overview.md). Related decisions: [ADR 0006](../adr/0006-scientific-array-stack.md), [ADR 0007](../adr/0007-postgresql-catalog.md), [ADR 0012](../adr/0012-storage-processing-zero-cost.md).
+This page describes how Open Metocean API should **acquire, process, store, and serve** large scientific datasets without loading entire global archives into memory. It complements [processing overview](../processing/overview.md) and [architecture overview](overview.md). Related decisions: repository ADRs 0006, 0007, and 0012 (in `docs/adr/`).
 
 ## Goals
 
@@ -136,5 +136,4 @@ PostgreSQL may run locally (Docker/native) at $0 infrastructure cost for develop
 
 - [Processing overview](../processing/overview.md)  
 - [Normalization](../processing/normalization.md)  
-- [Core engine](core-engine.md)  
-- [Implementation roadmap](../project/implementation-roadmap.md)
+- [Core engine](core-engine.md)

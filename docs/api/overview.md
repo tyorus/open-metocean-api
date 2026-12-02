@@ -69,7 +69,7 @@ Illustrative additional paths retained from earlier design drafts (still proposa
 | Errors | `400` invalid coords/range; `422` out of domain / no nearby wet cell; `503` model missing |
 | Serving | Local NetCDF only — **no** SEANOE fetch on request |
 
-See [EOT20 acquisition](../development/eot20-acquisition.md).
+Prepare the local model first with `open-metocean prepare-eot20` (acquisition guide: `docs/development/eot20-acquisition.md` in the repository).
 
 ### `GET /api/v1/sea-level/observations` (**implemented**, R2-A)
 
@@ -82,7 +82,7 @@ See [EOT20 acquisition](../development/eot20-acquisition.md).
 | Response metadata | Provider/dataset IDs, reference datum as provided, attribution, license summary, non-legal-use warnings |
 | Errors | `404 station_not_found` / `data_unavailable`; `400 invalid_time_range`; structured `AppError` JSON |
 | Serving | Local Parquet + catalog only — **no** hidden UHSLC network call |
-| Acquisition | Use `open-metocean acquire-uhslc` first ([workflow](../development/uhslc-acquisition.md)) |
+| Acquisition | Use `open-metocean acquire-uhslc` first (guide: `docs/development/uhslc-acquisition.md` in the repository) |
 
 Nearest-station lookup and live upstream proxying are **not** implemented.
 

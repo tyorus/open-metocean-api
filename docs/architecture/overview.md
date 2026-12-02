@@ -49,4 +49,4 @@ Dependencies point **inward** toward the domain. Route handlers must not call up
 - [Provider architecture](provider-architecture.md)
 - [Data flow](data-flow.md)
 - [Storage and processing](storage-and-processing.md)
-- [Architecture decisions](../adr/README.md)
+- Architecture decisions are recorded as ADRs 0001–0012 in the repository (`docs/adr/`)

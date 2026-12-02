@@ -4,7 +4,7 @@
 **Research access date:** 2026-12-02  
 **Claim boundary:** This page does **not** claim complete national or regional coverage.
 
-Geographic interest begins with Indonesia and Southeast Asia; the architecture remains globally extensible ([ADR 0005](../adr/0005-geographic-priority-indonesia-sea.md)).
+Geographic interest begins with Indonesia and Southeast Asia; the architecture remains globally extensible (repository ADR 0005, in `docs/adr/`).
 
 ## Summary
 

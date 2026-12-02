@@ -4,7 +4,7 @@
 **Research access date:** 2026-12-02 (revised; prior pass 2026-05-01)  
 **Integration status:** UHSLC Research Quality hourly observations are integrated for an R2-A SEA allow-list only. Other providers remain research candidates.
 
-This catalog is the **short comparison entry point**. Full per-dataset records: [source inventory](source-inventory.md). Licensing classes and blockers: [licensing and redistribution](licensing-and-redistribution.md). Regional focus: [Indonesia and Southeast Asia coverage](indonesia-southeast-asia-coverage.md). Acquisition workflow: [UHSLC acquisition](../development/uhslc-acquisition.md).
+This catalog is the **short comparison entry point**. Full per-dataset records: [source inventory](source-inventory.md). Licensing classes and blockers: [licensing and redistribution](licensing-and-redistribution.md). Regional focus: [Indonesia and Southeast Asia coverage](indonesia-southeast-asia-coverage.md). Acquisition workflow: `open-metocean acquire-uhslc` (guide: `docs/development/uhslc-acquisition.md` in the repository).
 
 Listing a provider here does **not** mean every dataset is approved for redistribution or production use.
 
@@ -37,7 +37,7 @@ Additional models and networks (GOT, DTU, HAMTIDE, PSMSL, IOC SLSMF, GEBCO, Indo
 
 - DOI https://doi.org/10.17882/79489 ; open-access NetCDF (~2 GB).  
 - Owner-accepted clearance (R2-A gate, 2026-12-02): DataCite `rightsList` **CC BY 4.0** for DOI `10.17882/79489`. SEANOE HTML Licence field may still appear empty; SEANOE JSON-LD also lists CC BY 4.0.  
-- **Track B integrated:** local ocean-tide constituents + `GET /api/v1/tides/predictions` ([acquisition](../development/eot20-acquisition.md)).
+- **Track B integrated:** local ocean-tide constituents + `GET /api/v1/tides/predictions` (acquisition guide: `docs/development/eot20-acquisition.md` in the repository).
 
 ### NOAA CO-OPS
 
@@ -53,7 +53,7 @@ Additional models and networks (GOT, DTU, HAMTIDE, PSMSL, IOC SLSMF, GEBCO, Indo
 
 ### UHSLC / CMEMS (added emphasis)
 
-- UHSLC: **R2-A integrated** for curated SEA RQ hourly stations (Jakarta, Surabaya, Benoa, Cilacap, Singapore Keppel/Tanjong Pagar). Free redistribute; not legal/nav use ([acquisition](../development/uhslc-acquisition.md)).  
+- UHSLC: **R2-A integrated** for curated SEA RQ hourly stations (Jakarta, Surabaya, Benoa, Cilacap, Singapore Keppel/Tanjong Pagar). Free redistribute; not legal/nav use (acquisition guide: `docs/development/uhslc-acquisition.md` in the repository).  
 - CMEMS: open licence with mandatory credits; free account ([inventory](source-inventory.md#c1-copernicus-marine-cmems-sea-level-products)). Not integrated.
 
 ### Indonesian sources (research track)
