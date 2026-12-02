@@ -12,11 +12,14 @@ def test_create_app_sets_metadata() -> None:
     assert app.version == __version__
 
 
-def test_openapi_schema_includes_health_paths(client: TestClient) -> None:
+def test_openapi_schema_includes_r2a_paths(client: TestClient) -> None:
     response = client.get("/openapi.json")
     assert response.status_code == 200
     schema = response.json()
     paths = schema["paths"]
     assert "/health" in paths
     assert "/api/v1/health" in paths
-    assert "prediction" not in str(paths).lower()
+    assert "/api/v1/stations" in paths
+    assert "/api/v1/stations/{station_id}" in paths
+    assert "/api/v1/sea-level/observations" in paths
+    assert "/api/v1/tides/predictions" in paths
