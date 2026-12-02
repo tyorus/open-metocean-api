@@ -53,6 +53,11 @@ Thumbs.db
 *.log
 .cache/
 
+# Local scientific data and inspection downloads (not committed)
+# Root-only so docs/data/ documentation pages are not ignored.
+/data/
+.cache/got-inspection/
+
 # Documentation site build (Zensical)
 site/
 .zensical/

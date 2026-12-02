@@ -47,10 +47,27 @@ class Provenance(BaseModel):
     native_variable: str | None = None
     source_url: str | None = None
     attribution: str | None = None
+    retrieved_at: datetime | None = Field(
+        default=None,
+        description="UTC time when upstream data was retrieved or fixture was loaded.",
+    )
+    license_name: str | None = None
+    license_url: str | None = None
+    license_summary: str | None = None
     is_synthetic: bool = Field(
         default=False,
         description="True when values are synthetic/test fixtures, not observations.",
     )
+
+    @field_validator("retrieved_at")
+    @classmethod
+    def require_utc_retrieved_at(cls, value: datetime | None) -> datetime | None:
+        if value is None:
+            return None
+        if value.tzinfo is None:
+            msg = "retrieved_at must be timezone-aware UTC"
+            raise ValueError(msg)
+        return value.astimezone(UTC)
 
 
 class DataPoint(BaseModel):
