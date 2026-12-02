@@ -37,18 +37,6 @@ nav = [
     { "Overview" = "api/overview.md" },
     { "Conventions" = "api/conventions.md" },
   ] },
-  { "Decisions" = [
-    { "ADR index" = "adr/README.md" },
-  ] },
-  { "Project" = [
-    { "Implementation roadmap" = "project/implementation-roadmap.md" },
-  ] },
-  { "Development" = [
-    { "Testing" = "development/testing.md" },
-    { "Provider development" = "development/provider-development.md" },
-    { "UHSLC acquisition" = "development/uhslc-acquisition.md" },
-    { "EOT20 acquisition" = "development/eot20-acquisition.md" },
-  ] },
 ]
 
 [project.theme]
@@ -59,7 +47,8 @@ features = [
   "navigation.indexes",
   "navigation.instant",
   "navigation.path",
-  "navigation.sections",
+  "navigation.tabs",
+  "navigation.tabs.sticky",
   "navigation.top",
   "search.highlight",
   "toc.follow",
@@ -98,6 +87,9 @@ alternate_style = true
 glob = [
     "analysis.md",
     "analysis/**",
+    "adr/**",
+    "development/**",
+    "project/implementation-roadmap.md",
     "project/phase-01-completion-report.md",
     "project/r1-source-clearance-and-decision-gate.md",
     "project/r2a-completion-report.md",
