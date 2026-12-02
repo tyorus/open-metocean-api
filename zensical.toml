@@ -17,12 +17,16 @@ nav = [
     { "Core engine" = "architecture/core-engine.md" },
     { "Provider architecture" = "architecture/provider-architecture.md" },
     { "Data flow" = "architecture/data-flow.md" },
+    { "Storage and processing" = "architecture/storage-and-processing.md" },
   ] },
   { "Data" = [
     { "Scientific data model" = "data/scientific-data-model.md" },
     { "Provenance" = "data/data-provenance.md" },
     { "Quality" = "data/data-quality.md" },
     { "Provider catalog" = "data/provider-catalog.md" },
+    { "Source inventory" = "data/source-inventory.md" },
+    { "Licensing and redistribution" = "data/licensing-and-redistribution.md" },
+    { "Indonesia and SEA coverage" = "data/indonesia-southeast-asia-coverage.md" },
   ] },
   { "Processing" = [
     { "Overview" = "processing/overview.md" },
@@ -33,9 +37,17 @@ nav = [
     { "Overview" = "api/overview.md" },
     { "Conventions" = "api/conventions.md" },
   ] },
+  { "Decisions" = [
+    { "ADR index" = "adr/README.md" },
+  ] },
+  { "Project" = [
+    { "Implementation roadmap" = "project/implementation-roadmap.md" },
+  ] },
   { "Development" = [
     { "Testing" = "development/testing.md" },
     { "Provider development" = "development/provider-development.md" },
+    { "UHSLC acquisition" = "development/uhslc-acquisition.md" },
+    { "EOT20 acquisition" = "development/eot20-acquisition.md" },
   ] },
 ]
 
@@ -83,7 +95,15 @@ alternate_style = true
 [project.plugins.search]
 
 [project.plugins.exclude]
-glob = ["analysis.md", "analysis/**"]
+glob = [
+    "analysis.md",
+    "analysis/**",
+    "project/phase-01-completion-report.md",
+    "project/r1-source-clearance-and-decision-gate.md",
+    "project/r2a-completion-report.md",
+    "project/r2a-owner-review.md",
+    "project/track-b-eot20-completion-report.md",
+]
 
 [project.plugins.mkdocstrings]
 default_handler = "python"

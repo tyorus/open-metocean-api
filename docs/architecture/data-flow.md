@@ -1,9 +1,34 @@
 # Data flow
 
-**Document type:** Design proposal  
-**Implementation status:** Not implemented
+**Document type:** Mixed (R2-A observations implemented; predictions remain design)  
+**Implementation status:** UHSLC observation acquire → store → API serve is implemented. Tide-prediction path remains a design proposal.
 
-## Request path (tide predictions)
+## Observation path (R2-A, implemented)
+
+```mermaid
+sequenceDiagram
+  participant Op as Operator CLI
+  participant Adapter as UHSLC adapter
+  participant Upstream as UHSLC ERDDAP
+  participant Store as Parquet FS
+  participant DB as PostgreSQL catalog
+  participant Client
+  participant API
+  Op->>Adapter: acquire window
+  Adapter->>Upstream: ERDDAP JSON
+  Upstream-->>Adapter: native rows
+  Adapter->>Adapter: mm to m, UTC, QC, missing
+  Adapter->>Store: write Parquet
+  Adapter->>DB: stations + ingest_runs + provenance
+  Client->>API: GET observations
+  API->>DB: find overlapping ingest
+  API->>Store: read Parquet
+  API-->>Client: canonical series + warnings
+```
+
+API observation requests do **not** call UHSLC unless a separate acquisition step was run.
+
+## Request path (tide predictions — proposal)
 
 ```mermaid
 sequenceDiagram

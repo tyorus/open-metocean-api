@@ -14,7 +14,7 @@ Metocean datasets are scattered across forecast APIs, harmonic tide models, and 
 
 ## Data domains
 
-**Initial focus:** tides and sea-level related products (predictions, and later events, constituents, and observations as justified).
+**Initial focus:** tides and sea-level related products (observations first; predictions and other products as justified).
 
 **Possible later domains:** ocean currents, waves, wind, sea-surface temperature, and other metocean variables. These are not claimed as available features today.
 
@@ -22,27 +22,39 @@ Geographic interest begins with Indonesia, but the design should not hard-code a
 
 ## Current status
 
-The repository includes a runnable FastAPI foundation with health endpoints, a typed domain foundation, a provider protocol (no live upstream clients), automated tests, and CI configuration.
+The repository includes a runnable FastAPI foundation with:
 
-Not implemented yet: provider integrations, tide prediction APIs, scientific processing endpoints, persistence, authentication, or deployment.
+- Health endpoints
+- UHSLC Research Quality hourly observation acquisition for a curated Indonesia/SEA allow-list
+- Local Parquet storage + PostgreSQL catalog (stations, ingest state, provenance)
+- `GET /api/v1/stations` and `GET /api/v1/sea-level/observations` (serves **local** data only)
+- Local EOT20 harmonic predictions via `GET /api/v1/tides/predictions`
+- Automated fixture-based tests and CI
+
+Not implemented yet: GOT/FES/TPXO, NOAA adapter, cloud deployment, authentication, or billing.
 
 Original project source code is licensed under the [GNU Affero General Public License v3.0 or later](LICENSE) (**AGPL-3.0-or-later**).
 
-Upstream dataset and API terms remain those of their publishers and are separate from the AGPL.
+Upstream dataset and API terms remain those of their publishers and are separate from the AGPL. UHSLC terms: free redistribution; not for legal use; no warranty.
 
 ## Local development
 
-Requires Python 3.12+.
+Requires Python 3.12+. Prefer local PostgreSQL for development.
 
 ```bash
 python -m pip install -e ".[dev]"
+cp .env.example .env
+alembic upgrade head
+open-metocean seed-stations
 uvicorn open_metocean_api.main:app --reload
 ```
+
+Acquire data before calling the observations API — see [docs/development/uhslc-acquisition.md](docs/development/uhslc-acquisition.md).
 
 Then open:
 
 - Health: http://127.0.0.1:8000/health
-- Versioned health: http://127.0.0.1:8000/api/v1/health
+- Stations: http://127.0.0.1:8000/api/v1/stations
 - Interactive OpenAPI (FastAPI Swagger UI): http://127.0.0.1:8000/docs
 
 Quality checks:
@@ -60,33 +72,20 @@ Optional environment variables are listed in [`.env.example`](.env.example). Do 
 
 Published site (GitHub Pages, built with Zensical): **https://tyorus.github.io/open-metocean-api/**
 
-That site hosts the Markdown guides under `docs/` plus a generated Python API reference from `src/`. It is separate from FastAPI’s interactive OpenAPI UI at `/docs` on a running API process.
-
-Sources in this repository:
-
-- Docs home: **[docs/index.md](docs/index.md)**
-- Package-level technical README: **[src/open_metocean_api/README.md](src/open_metocean_api/README.md)**
-
-Preview the static site locally:
-
-```bash
-python -m pip install -e ".[docs]"
-zensical serve
-```
-
 | Topic | Link |
 |---|---|
+| Docs home | [docs/index.md](docs/index.md) |
+| UHSLC acquisition | [docs/development/uhslc-acquisition.md](docs/development/uhslc-acquisition.md) |
 | Architecture | [docs/architecture/overview.md](docs/architecture/overview.md) |
 | Scientific data model | [docs/data/scientific-data-model.md](docs/data/scientific-data-model.md) |
-| Provider catalog (research) | [docs/data/provider-catalog.md](docs/data/provider-catalog.md) |
-| API design proposals | [docs/api/overview.md](docs/api/overview.md) |
+| Licensing matrix | [docs/data/licensing-and-redistribution.md](docs/data/licensing-and-redistribution.md) |
+| API | [docs/api/overview.md](docs/api/overview.md) |
+| ADRs | [docs/adr/README.md](docs/adr/README.md) |
 | Contributing | [CONTRIBUTING.md](CONTRIBUTING.md) |
-| Security reporting | [SECURITY.md](SECURITY.md) |
-| Agent instructions | [AGENTS.md](AGENTS.md) |
 | License | [LICENSE](LICENSE) (AGPL-3.0-or-later) |
 
 ## Contributing
 
-Contributions that improve technical accuracy, documentation, tests, and (later) adapters are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
+Contributions that improve technical accuracy, documentation, tests, and adapters are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
-AI-assisted work is allowed under the disclosure rules in the contributing guide. Cursor and other AI tools are optional. Human review remains mandatory. Scientific correctness and data licensing remain human responsibilities.
+AI-assisted work is allowed under the disclosure rules in the contributing guide. Human review remains mandatory. Scientific correctness and data licensing remain human responsibilities.

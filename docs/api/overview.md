@@ -1,42 +1,135 @@
 # API overview
 
-**Document type:** Design proposal  
-**Implementation status:** Endpoints are **not implemented** in this repository
+**Document type:** Mixed (implemented R2-A endpoints + design proposals)  
+**Implementation status:** Health, curated stations, and local UHSLC observations are implemented. Other paths below remain **proposals**.
 
 ## Intent
 
-Provide a versioned JSON HTTP API for metocean resources, starting with tides and sea level, using provider-independent response shapes.
+Provide a versioned JSON HTTP API for tides and sea-level resources using provider-independent response shapes while exposing enough metadata for users to understand origin, processing, vertical reference, and licensing.
 
-## Proposed resource families
+Canonical schemas follow the [scientific data model](../data/scientific-data-model.md). Conventions: [conventions.md](conventions.md).
 
-| Resource | Intent |
+## Resource families
+
+| Resource | Path | Status |
+|---|---|---|
+| Health | `GET /health`, `GET /api/v1/health` | **Implemented** |
+| Stations | `GET /api/v1/stations` | **Implemented** (R2-A allow-list) |
+| Station detail | `GET /api/v1/stations/{station_id}` | **Implemented** |
+| Sea-level observations | `GET /api/v1/sea-level/observations` | **Implemented** (local storage only) |
+| Datasets | `GET /api/v1/datasets` | Proposal |
+| Dataset detail | `GET /api/v1/datasets/{dataset_id}` | Proposal |
+| Tide predictions | `GET /api/v1/tides/predictions` | **Implemented** (local EOT20) |
+| Sea-level products | `GET /api/v1/sea-level/products` | Proposal |
+| Nearest station | `GET /api/v1/locations/nearest-station` | Proposal |
+
+Illustrative additional paths retained from earlier design drafts (still proposals): `GET /api/v1/providers`, `GET /api/v1/tides/events`, `GET /api/v1/tides/constituents`.
+
+## Endpoint definitions (proposals)
+
+### `GET /api/v1/health`
+
+| Item | Proposal |
 |---|---|
-| Health | Process liveness |
-| Providers | Discover configured logical providers |
-| Datasets | Discover known datasets/models |
-| Tide predictions | Point time series |
-| Tide events | High/low water (later) |
-| Tide constituents | Harmonic constants (later; license-gated) |
-| Tide observations | Station observations (later) |
+| Purpose | Versioned liveness |
+| Params | None |
+| Response | Status object |
+| Errors | 5xx on process failure |
+| Serving | Process-local |
 
-Illustrative paths under consideration:
+### `GET /api/v1/datasets`
 
-```text
-GET /health
-GET /api/v1/providers
-GET /api/v1/datasets
-GET /api/v1/tides/predictions
-GET /api/v1/tides/events
-GET /api/v1/tides/constituents
-GET /api/v1/tides/observations
-```
+| Item | Proposal |
+|---|---|
+| Purpose | Discover datasets with product kinds and license classes |
+| Optional params | `category`, `product_kind`, `bbox`, `license_class` |
+| Response | List of dataset summaries (id, title, coverage, license_class, attribution) |
+| Availability | Empty list until catalog populated |
+| Serving | PostgreSQL catalog (when persistence introduced) |
 
-These paths are **design proposals**. They are not available as a running service from this repository today.
+### `GET /api/v1/datasets/{dataset_id}`
+
+| Item | Proposal |
+|---|---|
+| Purpose | Full metadata: variables, dimensions, resolution, temporal coverage, license URL, vertical ref notes |
+| Errors | `404 not_found` |
+| Serving | Catalog |
+
+### `GET /api/v1/tides/predictions` (**implemented**, Track B)
+
+| Item | Behaviour |
+|---|---|
+| Purpose | Point tidal elevation from local EOT20 constituents |
+| Required | `lat`, `lon`, `start`, `end` (UTC) |
+| Optional | `interval_hours` (default 1) |
+| Units | metres (`tidal_elevation`) |
+| Product kind | `harmonic_prediction` (never `observation`) |
+| Extraction | Nearest valid wet cell; returns selected coordinates + distance |
+| Provenance | Model EOT20, DOI `10.17882/79489`, CC BY 4.0, attribution, warnings |
+| Errors | `400` invalid coords/range; `422` out of domain / no nearby wet cell; `503` model missing |
+| Serving | Local NetCDF only — **no** SEANOE fetch on request |
+
+See [EOT20 acquisition](../development/eot20-acquisition.md).
+
+### `GET /api/v1/sea-level/observations` (**implemented**, R2-A)
+
+| Item | Behaviour |
+|---|---|
+| Purpose | Station water-level observations from **local** UHSLC RQ storage |
+| Required | `station_id`, `start`, `end` (UTC ISO-8601) |
+| Units | metres (`water_level_observed`) |
+| Product kind | `observation` |
+| Response metadata | Provider/dataset IDs, reference datum as provided, attribution, license summary, non-legal-use warnings |
+| Errors | `404 station_not_found` / `data_unavailable`; `400 invalid_time_range`; structured `AppError` JSON |
+| Serving | Local Parquet + catalog only — **no** hidden UHSLC network call |
+| Acquisition | Use `open-metocean acquire-uhslc` first ([workflow](../development/uhslc-acquisition.md)) |
+
+Nearest-station lookup and live upstream proxying are **not** implemented.
+
+### `GET /api/v1/sea-level/products`
+
+| Item | Proposal |
+|---|---|
+| Purpose | Non-tide-gauge sea-level products (SLA, absolute, MSS, trend, reanalysis, forecast) |
+| Required | `product_kind`, `latitude`, `longitude`, `start`, `end` (where temporally applicable) |
+| Optional | `dataset_id`, `interval` |
+| Validation | Reject requests that omit `product_kind`; reject incompatible variable pairing |
+| Serving | Lazy subset from NetCDF/Zarr or CMEMS-on-demand with local cache |
+
+### `GET /api/v1/stations` / `GET /api/v1/stations/{station_id}` (**implemented**, R2-A)
+
+| Item | Behaviour |
+|---|---|
+| Purpose | Curated UHSLC SEA allow-list discovery |
+| Response | `station_id`, provider codes, name, country, WGS84 coordinates, optional reference datum / notes |
+| Errors | `404 station_not_found` for unknown ids |
+| Serving | PostgreSQL catalog when seeded; otherwise static allow-list fallback |
+| Filters | Advanced `bbox` / search filters remain proposals |
+
+### `GET /api/v1/locations/nearest-station`
+
+| Item | Proposal |
+|---|---|
+| Purpose | Nearest station to a WGS84 point |
+| Required | `latitude`, `longitude` |
+| Optional | `max_distance_km`, `dataset_id` |
+| Response | Station summary + distance |
+| Errors | `404` if none within threshold |
+| Serving | Spatial index when available; haversine scan acceptable for small catalogs |
+
+## Serving strategy summary
+
+| Family | Initial $0 approach |
+|---|---|
+| Predictions | On-demand from local constituent subset |
+| Observations | Local station extracts (e.g. UHSLC subset) |
+| Products | On-demand subset / short cache |
+| Catalog / stations | PostgreSQL when introduced; static JSON fixtures acceptable for first demo |
 
 ## Design constraints
 
-- Canonical schemas follow the [scientific data model](../data/scientific-data-model.md)
-- Include provenance, attribution, and warnings
-- Prefer additive evolution within a major version; breaking changes require a new major version path
+- Include provenance, attribution, warnings, and license class on series responses  
+- Prefer additive evolution within `/api/v1`  
+- Do not hide source-specific scientific differences  
 
 See [API conventions](conventions.md).
