@@ -48,3 +48,5 @@ Dependencies point **inward** toward the domain. Route handlers must not call up
 - [Core engine](core-engine.md)
 - [Provider architecture](provider-architecture.md)
 - [Data flow](data-flow.md)
+- [Storage and processing](storage-and-processing.md)
+- [Architecture decisions](../adr/README.md)

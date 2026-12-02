@@ -28,3 +28,8 @@ Processing turns upstream payloads into canonical series that are safe to serve.
 - Universal chart-datum conversion services without authoritative transforms
 - Silent blending of incompatible vertical references
 - Claiming navigation-grade accuracy
+
+## Related
+
+- Lazy loading, storage formats, and $0 acquisition strategy: [Storage and processing](../architecture/storage-and-processing.md)
+- Product-kind honesty: [Scientific data model](../data/scientific-data-model.md)

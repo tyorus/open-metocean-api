@@ -25,10 +25,13 @@ If instructions conflict, **stop and report the conflict**.
 | Topic | Path |
 |---|---|
 | Docs home | `docs/index.md` |
-| Architecture | `docs/architecture/overview.md` |
+| Architecture | `docs/architecture/overview.md`, `docs/architecture/storage-and-processing.md` |
 | Scientific model | `docs/data/scientific-data-model.md` |
-| Providers | `docs/data/provider-catalog.md` |
+| Providers / inventory | `docs/data/provider-catalog.md`, `docs/data/source-inventory.md` |
+| Licensing | `docs/data/licensing-and-redistribution.md` |
+| ADRs | `docs/adr/README.md` |
 | API proposals | `docs/api/overview.md`, `docs/api/conventions.md` |
+| Roadmap | `docs/project/implementation-roadmap.md` |
 | Contributing | `CONTRIBUTING.md` |
 | Security | `SECURITY.md` |
 
