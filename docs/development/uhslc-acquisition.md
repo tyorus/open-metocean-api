@@ -11,7 +11,7 @@ This page describes how Open Metocean API acquires and serves **allow-listed** U
 Allow-list station → UHSLC ERDDAP (or offline fixture)
   → validate/normalize (mm→m, UTC, quality, missing)
   → Parquet on local filesystem
-  → PostgreSQL catalog (stations, dataset, ingest_runs, provenance)
+  → Parquet catalog (stations, dataset, ingest_runs, provenance)
   → GET /api/v1/sea-level/observations (local read only)
 ```
 
@@ -31,11 +31,10 @@ API observation requests **do not** call UHSLC. Acquire data first with the CLI.
 ## Local setup
 
 1. Install: `python -m pip install -e ".[dev]"`  
-2. Configure `.env` from `.env.example` (`DATABASE_URL`, `DATA_DIR`).  
-3. Run PostgreSQL locally (no cloud). For tests only, SQLite is used automatically.  
-4. Apply schema: `alembic upgrade head` (or let the app/CLI create tables via `init_db` for bootstrap).  
-5. Seed stations: `open-metocean seed-stations`  
-6. Acquire a window (network):
+2. Configure `.env` from `.env.example` (`DATA_DIR`, optional `CATALOG_DIR`).  
+3. No database server is required; catalog files are created under `DATA_DIR/catalog` on first write.  
+4. Seed stations: `open-metocean seed-stations`  
+5. Acquire a window (network):
 
 ```bash
 open-metocean acquire-uhslc --station-id uhslc-161 \

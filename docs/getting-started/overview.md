@@ -16,13 +16,12 @@ Also available: local EOT20 harmonic predictions (`GET /api/v1/tides/predictions
 
 ## Local setup
 
-Requires Python 3.12+. Prefer a local PostgreSQL instance for development (ADR-0007). Automated tests use SQLite.
+Requires Python 3.12+. Catalog metadata uses local Parquet files (ADR-0013); no database server is required.
 
 ```bash
 python -m pip install -e ".[dev]"
 cp .env.example .env
-# Edit DATABASE_URL / DATA_DIR as needed
-alembic upgrade head
+# Edit DATA_DIR / EOT20_DIR as needed
 open-metocean seed-stations
 uvicorn open_metocean_api.main:app --reload
 ```
@@ -55,7 +54,7 @@ pytest
 ## Intended stack
 
 - Python 3.12+, FastAPI, Pydantic v2, HTTPX
-- SQLAlchemy + PostgreSQL catalog; Alembic migrations
+- Parquet (PyArrow) catalog for datasets, stations, and ingest runs
 - Parquet (PyArrow) for station observation series on local disk
 - NumPy / Xarray / NetCDF / Zarr when grid/model workloads are introduced; Dask only when justified (repository ADRs 0006 and 0012, in `docs/adr/`)
 - Pytest, Ruff, and Pyright
@@ -70,7 +69,7 @@ pytest
 | UHSLC RQ acquisition CLI | Present |
 | Local EOT20 harmonic predictions | Present (Track B; prepare dataset first) |
 | GOT / NOAA integrations | Not present |
-| Tide prediction HTTP API | Not present |
+| Tide prediction HTTP API | Present (local EOT20) |
 | Software license | AGPL-3.0-or-later (`LICENSE`) |
 
 ## Suggested reading order

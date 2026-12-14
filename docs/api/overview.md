@@ -45,7 +45,7 @@ Illustrative additional paths retained from earlier design drafts (still proposa
 | Optional params | `category`, `product_kind`, `bbox`, `license_class` |
 | Response | List of dataset summaries (id, title, coverage, license_class, attribution) |
 | Availability | Empty list until catalog populated |
-| Serving | PostgreSQL catalog (when persistence introduced) |
+| Serving | Parquet catalog when populated (ADR 0013) |
 
 ### `GET /api/v1/datasets/{dataset_id}`
 
@@ -103,7 +103,7 @@ Nearest-station lookup and live upstream proxying are **not** implemented.
 | Purpose | Curated UHSLC SEA allow-list discovery |
 | Response | `station_id`, provider codes, name, country, WGS84 coordinates, optional reference datum / notes |
 | Errors | `404 station_not_found` for unknown ids |
-| Serving | PostgreSQL catalog when seeded; otherwise static allow-list fallback |
+| Serving | Parquet catalog when seeded; otherwise static allow-list fallback |
 | Filters | Advanced `bbox` / search filters remain proposals |
 
 ### `GET /api/v1/locations/nearest-station`
@@ -124,7 +124,7 @@ Nearest-station lookup and live upstream proxying are **not** implemented.
 | Predictions | On-demand from local constituent subset |
 | Observations | Local station extracts (e.g. UHSLC subset) |
 | Products | On-demand subset / short cache |
-| Catalog / stations | PostgreSQL when introduced; static JSON fixtures acceptable for first demo |
+| Catalog / stations | Local Parquet catalog; allow-list fallback for stations before seed |
 
 ## Design constraints
 

@@ -1,10 +1,10 @@
 # Storage and processing strategy
 
 **Document type:** Design proposal with partial implementation  
-**Implementation status:** R2-A implements local Parquet station observations + PostgreSQL catalog. Grid/Zarr/Dask paths remain design-only.  
+**Implementation status:** R2-A/Track B implement local Parquet station observations + Parquet catalog. Grid/Zarr/Dask paths remain design-only.  
 **Constraint:** Initial operating cost strictly **$0** (no paid cloud, PAYG, or trials that may incur charges)
 
-This page describes how Open Metocean API should **acquire, process, store, and serve** large scientific datasets without loading entire global archives into memory. It complements [processing overview](../processing/overview.md) and [architecture overview](overview.md). Related decisions: repository ADRs 0006, 0007, and 0012 (in `docs/adr/`).
+This page describes how Open Metocean API should **acquire, process, store, and serve** large scientific datasets without loading entire global archives into memory. It complements [processing overview](../processing/overview.md) and [architecture overview](overview.md). Related decisions: repository ADRs 0006, 0012, and 0013 (in `docs/adr/`; ADR 0007 superseded).
 
 ## Goals
 
@@ -20,7 +20,7 @@ flowchart LR
   adapters[ProviderAdapters]
   acquire[Acquisition]
   process[LazyProcess]
-  meta[(PostgreSQL)]
+  meta[(ParquetCatalog)]
   arrays[NetCDF_Zarr_Parquet]
   api[FastAPI_api_v1]
   adapters --> acquire --> process
@@ -79,17 +79,20 @@ flowchart LR
 | Local filesystem | Sole bulk store under $0 (developer workstation or free-tier VM disk you already pay $0 for) |
 | NetCDF | Source archives and interoperable scientific products |
 | Zarr | Chunked multidimensional products when random spatial/temporal access dominates |
-| Parquet | Tabular station time series and catalog extracts |
-| PostgreSQL | Dataset catalog, stations, ingestion state, provenance records, API metadata |
+| Parquet | Tabular station time series **and** dataset/station/ingest catalog (ADR 0013) |
+| Relational DB | Optional later for multi-writer / multi-tenant deployments (not required for $0 local path) |
 | PostGIS | Only if spatial SQL queries justify the extension |
 
 ### Layout sketch
 
 ```text
 data/
+  catalog/                 # datasets.parquet, stations.parquet, ingest_runs.parquet
+  observations/...         # UHSLC station Parquet series
+  eot20/...                # raw / extracted / SEA subset NetCDF
   raw/<provider>/<dataset_id>/<version>/...
   derived/<product_id>/<version>/...
-  cache/api/...   # optional short-TTL response cache
+  cache/api/...            # optional short-TTL response cache
 ```
 
 Avoid duplicating large source datasets without an operational reason (e.g. SEA subset derived from global file).
@@ -99,7 +102,7 @@ Avoid duplicating large source datasets without an operational reason (e.g. SEA 
 - Prefer compressed NetCDF4 / Zarr codecs already common upstream  
 - Partition station Parquet by `station_id` + year  
 - Retention: keep raw versions referenced by catalog; prune unused caches first  
-- Index metadata in PostgreSQL; do not full-scan NetCDF for catalog queries  
+- Keep catalog metadata in `DATA_DIR/catalog` Parquet tables; do not full-scan NetCDF for catalog queries  
 
 ## Serving modes
 
@@ -130,7 +133,7 @@ Avoid duplicating large source datasets without an operational reason (e.g. SEA 
 | Free CMEMS/NASA/SEANOE accounts | Open-Meteo paid customer API; TPXO commercial |
 | Self-hosted AGPL Open-Meteo (optional experiment) | Any service that requires a credit card “for trial” |
 
-PostgreSQL may run locally (Docker/native) at $0 infrastructure cost for development; production hosting remains a later maintainer decision.
+No database server is required for the current $0 local path. A relational catalog may be reconsidered later for multi-writer or multi-tenant deployments.
 
 ## Related pages
 

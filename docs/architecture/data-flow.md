@@ -1,7 +1,7 @@
 # Data flow
 
-**Document type:** Mixed (R2-A observations implemented; predictions remain design)  
-**Implementation status:** UHSLC observation acquire → store → API serve is implemented. Tide-prediction path remains a design proposal.
+**Document type:** Mixed (R2-A observations + Track B predictions implemented)  
+**Implementation status:** UHSLC observation acquire → store → API serve is implemented. Local EOT20 harmonic predictions are implemented.
 
 ## Observation path (R2-A, implemented)
 
@@ -11,7 +11,7 @@ sequenceDiagram
   participant Adapter as UHSLC adapter
   participant Upstream as UHSLC ERDDAP
   participant Store as Parquet FS
-  participant DB as PostgreSQL catalog
+  participant Cat as Parquet catalog
   participant Client
   participant API
   Op->>Adapter: acquire window
@@ -19,9 +19,9 @@ sequenceDiagram
   Upstream-->>Adapter: native rows
   Adapter->>Adapter: mm to m, UTC, QC, missing
   Adapter->>Store: write Parquet
-  Adapter->>DB: stations + ingest_runs + provenance
+  Adapter->>Cat: stations + ingest_runs + provenance
   Client->>API: GET observations
-  API->>DB: find overlapping ingest
+  API->>Cat: find overlapping ingest
   API->>Store: read Parquet
   API-->>Client: canonical series + warnings
 ```

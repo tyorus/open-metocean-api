@@ -31,6 +31,6 @@ The following are architectural seams, not initial engine features:
 
 - Authentication and API keys
 - Subscription entitlements and billing
-- Durable multi-tenant persistence (**PostgreSQL** is the intended catalog/metadata store when persistence is introduced — see repository ADR 0007 in `docs/adr/` and [storage and processing](storage-and-processing.md); not implemented yet)
+- Durable multi-tenant persistence (current catalog is local Parquet per ADR 0013; a relational store may return for multi-writer / multi-tenant needs — see [storage and processing](storage-and-processing.md))
 
 Scientific domain types and provider adapters should remain free of billing and plan logic.

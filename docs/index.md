@@ -10,7 +10,7 @@ Implemented in this repository:
 
 - FastAPI application entry point
 - `GET /health` and `GET /api/v1/health`
-- R2-A UHSLC adapter (allow-listed SEA stations), local Parquet storage, PostgreSQL catalog
+- R2-A UHSLC adapter (allow-listed SEA stations), local Parquet storage, Parquet catalog
 - Track B EOT20 harmonic predictions from local constituents
 - `GET /api/v1/stations`, `GET /api/v1/stations/{station_id}`, `GET /api/v1/sea-level/observations`, `GET /api/v1/tides/predictions`
 - Typed domain models and a provider protocol

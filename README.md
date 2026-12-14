@@ -26,7 +26,7 @@ The repository includes a runnable FastAPI foundation with:
 
 - Health endpoints
 - UHSLC Research Quality hourly observation acquisition for a curated Indonesia/SEA allow-list
-- Local Parquet storage + PostgreSQL catalog (stations, ingest state, provenance)
+- Local Parquet storage + Parquet catalog (stations, ingest state, provenance)
 - `GET /api/v1/stations` and `GET /api/v1/sea-level/observations` (serves **local** data only)
 - Local EOT20 harmonic predictions via `GET /api/v1/tides/predictions`
 - Automated fixture-based tests and CI
@@ -39,12 +39,11 @@ Upstream dataset and API terms remain those of their publishers and are separate
 
 ## Local development
 
-Requires Python 3.12+. Prefer local PostgreSQL for development.
+Requires Python 3.12+. No database server is required (Parquet catalog under `DATA_DIR/catalog`).
 
 ```bash
 python -m pip install -e ".[dev]"
 cp .env.example .env
-alembic upgrade head
 open-metocean seed-stations
 uvicorn open_metocean_api.main:app --reload
 ```
