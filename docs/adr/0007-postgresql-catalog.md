@@ -10,10 +10,10 @@ When persistence is introduced, use **PostgreSQL** for dataset catalog, station 
 
 ## Status
 
-Accepted
+Superseded by [ADR 0013](0013-parquet-file-catalog.md) (owner decision, 2026-12-14).
 
-**Accepted by:** project owner (R2-A authorization, 2026-12-02)  
-**Implementation note (R2-A):** Catalog tables for datasets, stations, and ingest runs are implemented with SQLAlchemy + Alembic. SQLite remains test-only.
+**Previously accepted by:** project owner (R2-A authorization, 2026-12-02)  
+**Historical note (R2-A):** Catalog tables for datasets, stations, and ingest runs were first implemented with SQLAlchemy + Alembic (SQLite test-only). That stack was replaced by a Parquet file catalog under ADR 0013.
 
 ## Consequences
 

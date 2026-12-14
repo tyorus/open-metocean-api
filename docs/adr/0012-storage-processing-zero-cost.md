@@ -10,7 +10,7 @@ For initial phases:
 
 1. Store bulk data on **local filesystem**  
 2. Use **NetCDF** (sources/products), **Zarr** when chunked access needs it, **Parquet** for station series  
-3. Use **PostgreSQL** for catalog/metadata when persistence starts  
+3. Use **Parquet** for catalog/metadata (ADR 0013; supersedes the PostgreSQL choice in ADR 0007)  
 4. Default to **lazy Xarray** subset/point extract; **Dask** only when justified  
 5. Prefer **SEA subsets** and **on-demand** computation; precompute only with evidence  
 6. Do not duplicate full global archives without operational need  
@@ -20,13 +20,15 @@ For initial phases:
 Accepted
 
 **Accepted by:** project owner (R2-A authorization, 2026-12-02)  
-**R2-A note:** Observational station series use Parquet on local disk; Zarr/Dask are not introduced in R2-A. Catalog metadata uses local PostgreSQL.
+**R2-A note:** Observational station series use Parquet on local disk; Zarr/Dask are not introduced in R2-A.  
+**Update (2026-12-14):** Catalog metadata uses local Parquet files (ADR 0013), not PostgreSQL.
 
 ## Consequences
 
 - Guides first ingest pipelines and API serving modes  
-- Compatible with ADR 0006–0008 and 0010  
-- R2-A implements local Parquet observation storage + PostgreSQL catalog (no cloud object store)  
+- Compatible with ADR 0006, 0008, 0010, and 0013  
+- Implements local Parquet observation storage + Parquet catalog (no cloud object store)  
+
 
 ## Alternatives
 

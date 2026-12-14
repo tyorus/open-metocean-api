@@ -11,6 +11,8 @@ Ship the **smallest useful end-to-end scientific workflow** before integrating e
 
 **Owner decisions (2026-12-02):** Track A (UHSLC) then Track B (EOT20). Both Track A and Track B are **implemented** locally. NOAA adapter deferred. GOT ingest not authorized (GOT4.8 README inspected only; GOT5.x uncleared).
 
+**Owner decision (2026-12-14):** Accept ADR 0013 — Parquet/file-based catalog supersedes ADR 0007 (PostgreSQL catalog). No database server required for the local $0 path.
+
 ---
 
 ## Phase R1 — Source discovery and licensing verification
@@ -59,13 +61,13 @@ Ship the **smallest useful end-to-end scientific workflow** before integrating e
 
 | Item | Detail |
 |---|---|
-| Scope | Download/subset pipeline; checksums; catalog tables in local PostgreSQL; SEA-focused storage layout |
+| Scope | Download/subset pipeline; checksums; catalog tables (Parquet per ADR 0013); SEA-focused storage layout |
 | Deliverables | Ingest tooling docs + local schema |
 | Dependencies | R3; ADR 0007/0012 |
 | Acceptance | Re-run ingest is idempotent; versions recorded |
 | Testing | Checksum and catalog state tests |
 | Complexity | Medium–high |
-| Infra | Local disk + local Postgres |
+| Infra | Local disk (Parquet catalog; no DB server) |
 | Licensing blockers | No ingest of UNVERIFIED commercial-redistribution sources into public serve path |
 | Maintainer gate | Approve on-disk dataset retention policy |
 
