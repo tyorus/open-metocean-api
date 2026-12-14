@@ -6,10 +6,10 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 from fastapi.testclient import TestClient
-from sqlalchemy.orm import Session, sessionmaker
 
 from open_metocean_api.application.observations import ObservationService
 from open_metocean_api.config import Settings
+from open_metocean_api.infrastructure.catalog import CatalogRepository
 
 FIXTURE = Path(__file__).resolve().parents[1] / "fixtures" / "uhslc" / "jakarta_rq_sample.json"
 
@@ -46,10 +46,10 @@ def test_observations_require_local_data(client: TestClient) -> None:
 def test_observations_end_to_end_from_fixture(
     client: TestClient,
     settings: Settings,
-    session_factory: sessionmaker[Session],
+    catalog: CatalogRepository,
 ) -> None:
     service = ObservationService(
-        session_factory=session_factory,
+        catalog=catalog,
         data_root=Path(settings.data_dir),
     )
     service.seed_allow_listed_stations()

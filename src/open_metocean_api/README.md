@@ -9,13 +9,14 @@ Project-level design docs: [`docs/index.md`](../../docs/index.md). UHSLC workflo
 | Area | Status |
 |---|---|
 | FastAPI app factory | Implemented |
-| Environment-based config | Implemented (`DATABASE_URL`, `DATA_DIR`, …) |
+| Environment-based config | Implemented (`DATA_DIR`, `CATALOG_DIR`, `EOT20_DIR`, …) |
 | Health endpoints | Implemented |
 | UHSLC RQ adapter + CLI acquire | Implemented (allow-list) |
-| PostgreSQL catalog + Parquet store | Implemented |
+| Parquet catalog + Parquet observation store | Implemented |
 | Stations + local observations API | Implemented |
+| EOT20 harmonic predictions API | Implemented (local model) |
 | Provider `Protocol` | Implemented (interface) |
-| EOT20 / GOT / NOAA adapters | Not implemented |
+| GOT / NOAA adapters | Not implemented |
 | Auth / billing / cloud deploy | Not implemented |
 
 ## Package structure
@@ -23,11 +24,12 @@ Project-level design docs: [`docs/index.md`](../../docs/index.md). UHSLC workflo
 ```text
 open_metocean_api/
 ├── main.py / config.py / cli.py
-├── api/v1/          # health, stations, observations
-├── application/     # ObservationService
+├── api/v1/          # health, stations, observations, predictions
+├── application/     # ObservationService, PredictionService
 ├── adapters/uhslc/  # stations, mapping, ERDDAP client
+├── adapters/eot20/  # extract, synthesize, grid helpers
 ├── domain/models/   # canonical scientific models
-├── infrastructure/  # db (SQLAlchemy) + Parquet storage
+├── infrastructure/  # Parquet catalog + Parquet storage
 └── schemas/         # HTTP response models
 ```
 
@@ -36,7 +38,7 @@ open_metocean_api/
 - Provider-native formats stay inside `adapters/`
 - `domain` must not depend on FastAPI or HTTPX
 - API serving reads local storage; acquisition is a separate CLI workflow
-- Database access goes through `infrastructure.db.repository`
+- Catalog access goes through `infrastructure.catalog.CatalogRepository`
 
 ## Configuration
 
@@ -45,8 +47,9 @@ open_metocean_api/
 | `APP_NAME` | `Open Metocean API` |
 | `APP_ENV` | `local` |
 | `LOG_LEVEL` | `INFO` |
-| `DATABASE_URL` | local PostgreSQL URL |
 | `DATA_DIR` | `data` |
+| `CATALOG_DIR` | `DATA_DIR/catalog` |
+| `EOT20_DIR` | `data/eot20/sea` |
 
 ## Endpoints
 
@@ -56,6 +59,7 @@ open_metocean_api/
 | GET | `/api/v1/stations` | Allow-list / catalog |
 | GET | `/api/v1/stations/{station_id}` | Station detail |
 | GET | `/api/v1/sea-level/observations` | Local UHSLC series only |
+| GET | `/api/v1/tides/predictions` | Local EOT20 synthesis |
 
 ## CLI
 
@@ -64,6 +68,7 @@ open-metocean list-stations
 open-metocean seed-stations
 open-metocean acquire-uhslc --station-id uhslc-161 \
   --start 2020-01-01T00:00:00Z --end 2020-01-02T00:00:00Z
+open-metocean prepare-eot20 --from-fixture
 ```
 
 ## Tests
@@ -72,4 +77,4 @@ open-metocean acquire-uhslc --station-id uhslc-161 \
 pytest
 ```
 
-Includes UHSLC mapping, fixture ERDDAP JSON, catalog repository (SQLite), and API contract tests. CI does not call live UHSLC.
+Includes UHSLC mapping, fixture ERDDAP JSON, Parquet catalog repository, EOT20 synthesis, and API contract tests. CI does not call live UHSLC or SEANOE.

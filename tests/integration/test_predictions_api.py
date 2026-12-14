@@ -13,13 +13,12 @@ FIXTURE_ROOT = Path(__file__).resolve().parents[1] / "fixtures" / "eot20"
 
 
 def test_predictions_api_fixture(tmp_path: Path, tmp_data_dir: Path) -> None:
-    db_path = tmp_path / "catalog.sqlite"
     settings = Settings(
         app_name="Open Metocean API Test",
         app_env="test",
         log_level="WARNING",
-        database_url=f"sqlite+pysqlite:///{db_path.as_posix()}",
         data_dir=tmp_data_dir,
+        catalog_dir=tmp_data_dir / "catalog",
         eot20_dir=FIXTURE_ROOT,
     )
     app = create_app(settings)
@@ -54,11 +53,10 @@ def test_predictions_api_fixture(tmp_path: Path, tmp_data_dir: Path) -> None:
 
 
 def test_predictions_product_kind_not_observation(tmp_path: Path, tmp_data_dir: Path) -> None:
-    db_path = tmp_path / "catalog.sqlite"
     settings = Settings(
         app_env="test",
-        database_url=f"sqlite+pysqlite:///{db_path.as_posix()}",
         data_dir=tmp_data_dir,
+        catalog_dir=tmp_data_dir / "catalog",
         eot20_dir=FIXTURE_ROOT,
     )
     app = create_app(settings)
@@ -77,11 +75,10 @@ def test_predictions_product_kind_not_observation(tmp_path: Path, tmp_data_dir: 
 
 
 def test_predictions_invalid_range(tmp_path: Path, tmp_data_dir: Path) -> None:
-    db_path = tmp_path / "catalog.sqlite"
     settings = Settings(
         app_env="test",
-        database_url=f"sqlite+pysqlite:///{db_path.as_posix()}",
         data_dir=tmp_data_dir,
+        catalog_dir=tmp_data_dir / "catalog",
         eot20_dir=FIXTURE_ROOT,
     )
     app = create_app(settings)

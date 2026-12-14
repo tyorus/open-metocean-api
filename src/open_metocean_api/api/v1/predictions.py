@@ -7,9 +7,10 @@ from pathlib import Path
 
 from fastapi import APIRouter, Depends, Query
 
-from open_metocean_api.api.deps import _session_factory_for, get_settings_from_app
+from open_metocean_api.api.deps import get_catalog, get_settings_from_app
 from open_metocean_api.application.predictions import PredictionService
 from open_metocean_api.config import Settings
+from open_metocean_api.infrastructure.catalog import CatalogRepository
 from open_metocean_api.schemas.predictions import (
     ConstituentAmplitudeResponse,
     PredictionPointResponse,
@@ -19,10 +20,14 @@ from open_metocean_api.schemas.predictions import (
 router = APIRouter(tags=["tides"])
 
 
-def _prediction_service(settings: Settings) -> PredictionService:
-    factory = _session_factory_for(settings.database_url)
-    eot20_dir = Path(settings.eot20_dir)
-    return PredictionService(session_factory=factory, eot20_dir=eot20_dir)
+def _prediction_service(
+    settings: Settings,
+    catalog: CatalogRepository,
+) -> PredictionService:
+    return PredictionService(
+        catalog=catalog,
+        eot20_dir=Path(settings.eot20_dir),
+    )
 
 
 @router.get("/tides/predictions", response_model=TidePredictionResponse)
@@ -33,12 +38,13 @@ def get_tide_predictions(
     end: datetime = Query(..., description="Inclusive UTC end (ISO-8601)"),
     interval_hours: float = Query(1.0, description="Output interval in hours"),
     settings: Settings = Depends(get_settings_from_app),
+    catalog: CatalogRepository = Depends(get_catalog),
 ) -> TidePredictionResponse:
     """Return EOT20 harmonic predictions from the **local** model directory.
 
     Does not download EOT20 on request.
     """
-    service = _prediction_service(settings)
+    service = _prediction_service(settings, catalog)
     series, meta = service.predict(
         latitude=lat,
         longitude=lon,

@@ -5,8 +5,6 @@ from __future__ import annotations
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
-from sqlalchemy.orm import Session, sessionmaker
-
 from open_metocean_api.adapters.eot20.constants import (
     EOT20_ATTRIBUTION,
     EOT20_DATASET_ID,
@@ -30,7 +28,7 @@ from open_metocean_api.domain.models.metocean import (
     TimeSeries,
     VariableQuantity,
 )
-from open_metocean_api.infrastructure.db.repository import CatalogRepository
+from open_metocean_api.infrastructure.catalog import CatalogRepository
 
 
 class PredictionService:
@@ -39,11 +37,11 @@ class PredictionService:
     def __init__(
         self,
         *,
-        session_factory: sessionmaker[Session],
+        catalog: CatalogRepository,
         eot20_dir: Path,
         max_points: int = 24 * 14,
     ) -> None:
-        self._session_factory = session_factory
+        self._catalog = catalog
         self._eot20_dir = eot20_dir
         self._max_points = max_points
 
@@ -146,14 +144,11 @@ class PredictionService:
             "synthesis": "pyTMD.predict.time_series corrections=FES",
         }
 
-        # Best-effort catalog touch (does not change R2-A observation tables semantics).
-        with self._session_factory() as session:
-            repo = CatalogRepository(session)
-            repo.upsert_eot20_dataset(
-                storage_path=str(ocean_dir),
-                metadata=meta,
-            )
-            session.commit()
+        # Best-effort catalog touch (does not change UHSLC observation semantics).
+        self._catalog.upsert_eot20_dataset(
+            storage_path=str(ocean_dir),
+            metadata=meta,
+        )
         return series, meta
 
 

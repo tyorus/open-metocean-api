@@ -24,22 +24,19 @@ from open_metocean_api.adapters.eot20.grid import (
 from open_metocean_api.adapters.uhslc.stations import list_allowed_stations
 from open_metocean_api.application.observations import ObservationService
 from open_metocean_api.application.predictions import PredictionService
-from open_metocean_api.config import get_settings
+from open_metocean_api.config import Settings, get_settings
 from open_metocean_api.core.exceptions import AppError
-from open_metocean_api.infrastructure.db.repository import CatalogRepository
-from open_metocean_api.infrastructure.db.session import get_engine, get_session_factory, init_db
+from open_metocean_api.infrastructure.catalog import CatalogRepository
 
 
-def _session_bits():
-    settings = get_settings()
-    engine = get_engine(settings.database_url)
-    init_db(engine)
-    return settings, get_session_factory(engine)
+def _catalog(settings: Settings | None = None) -> tuple[Settings, CatalogRepository]:
+    resolved = settings or get_settings()
+    return resolved, CatalogRepository(resolved.resolved_catalog_dir())
 
 
 def _build_observation_service() -> ObservationService:
-    settings, factory = _session_bits()
-    return ObservationService(session_factory=factory, data_root=Path(settings.data_dir))
+    settings, catalog = _catalog()
+    return ObservationService(catalog=catalog, data_root=Path(settings.data_dir))
 
 
 def _parse_utc(value: str) -> datetime:
@@ -88,7 +85,7 @@ def cmd_acquire(args: argparse.Namespace) -> int:
 
 def cmd_prepare_eot20(args: argparse.Namespace) -> int:
     """Extract downloaded EOT20 zip (if needed) and build SEA subset + catalog entry."""
-    settings, factory = _session_bits()
+    settings, catalog = _catalog()
     default_zip = Path(settings.data_dir) / "eot20" / "raw" / "85762.zip"
     raw_zip = Path(args.zip) if args.zip else default_zip
     extract_root = Path(settings.data_dir) / "eot20" / "extracted"
@@ -138,27 +135,24 @@ def cmd_prepare_eot20(args: argparse.Namespace) -> int:
     if missing:
         print(f"WARNING: missing constituents: {missing}", file=sys.stderr)
 
-    with factory() as session:
-        repo = CatalogRepository(session)
-        repo.upsert_eot20_dataset(
-            storage_path=str(ocean_dir),
-            constituents=cons,
-            metadata={
-                "dataset_id": EOT20_DATASET_ID,
-                "doi": EOT20_DOI,
-                "download_url": EOT20_DOWNLOAD_URL,
-                "constituents": cons,
-            },
-        )
-        session.commit()
+    catalog.upsert_eot20_dataset(
+        storage_path=str(ocean_dir),
+        constituents=cons,
+        metadata={
+            "dataset_id": EOT20_DATASET_ID,
+            "doi": EOT20_DOI,
+            "download_url": EOT20_DOWNLOAD_URL,
+            "constituents": cons,
+        },
+    )
     print(f"Catalogued EOT20 at {ocean_dir} ({len(cons)} constituents).")
     return 0
 
 
 def cmd_predict(args: argparse.Namespace) -> int:
-    settings, factory = _session_bits()
+    settings, catalog = _catalog()
     service = PredictionService(
-        session_factory=factory,
+        catalog=catalog,
         eot20_dir=Path(settings.eot20_dir),
     )
     try:
