@@ -41,7 +41,7 @@ Additional models and networks (GOT, DTU, HAMTIDE, PSMSL, IOC SLSMF, GEBCO, Indo
 
 ### NOAA CO-OPS
 
-- https://api.tidesandcurrents.noaa.gov/api/prod/ — reference adapter and validation, not Indonesia primary.
+- https://api.tidesandcurrents.noaa.gov/api/prod/ — public-domain U.S. products (disclaimers accessed 2026-12-15); **license-cleared for a future adapter**, not Indonesia primary; adapter not implemented yet.
 
 ### FES2022
 

@@ -1,8 +1,8 @@
 # Licensing and redistribution matrix
 
 **Document type:** Research summary for design  
-**Research access date:** 2026-12-02 (owner R2-A updates)  
-**Integration status:** UHSLC RQ hourly observations may be served locally/API for the R2-A allow-list with mandatory warnings. Acceptance of evidence for UHSLC and EOT20 does **not** approve every inventory dataset.
+**Research access date:** 2026-12-02 (owner R2-A updates); NOAA/GOT revisit 2026-12-15  
+**Integration status:** UHSLC RQ hourly observations may be served locally/API for the R2-A allow-list with mandatory warnings. EOT20 harmonic predictions may be served from a local subset. Acceptance of evidence for UHSLC and EOT20 does **not** approve every inventory dataset.
 
 This page is the authoritative **design-time** licensing matrix for tides and sea-level sources. Per-dataset detail lives in the [source inventory](source-inventory.md). The short [provider catalog](provider-catalog.md) summarizes candidates only.
 
@@ -26,9 +26,9 @@ A source may carry multiple classes (example: Open-Meteo free API = 4+5-or-none;
 | Source | Classes | Commercial reuse of data | Redistribute via public API | Attribution | Blocker notes |
 |---|---|---|---|---|---|
 | EOT20 (SEANOE) | 2 | Yes under CC BY 4.0 (DataCite rightsList; owner-accepted 2026-12-02) | Yes with attribution | DOI + paper | Track B local SEA subset / fixture serving; SEANOE HTML Licence may still be empty |
-| GOT (NASA GSFC) | 2-like (NASA open distribution) | Generally yes under NASA open-data norms | Generally yes with NASA acknowledgement | Acknowledge NASA / Ray | GOT4.8 package README inspected 2026-12-02: **no separate CC deed**; explicit **no coastal navigation / life-property** warning; **not ingested** |
+| GOT (NASA GSFC) | 2-like (NASA open distribution) | Generally yes under NASA open-data norms | Hold until package notice cleared | Acknowledge NASA / Ray | GOT4.8 README inspected 2026-12-02; GOT5.5/5.5D/5.6 listed on GSFC page 2026-12-15 but **package README not separately inspected** — **ingest still unauthorized** |
 | UHSLC | 2-like | Redistribution allowed per ERDDAP license text | Yes (not for legal/nav use) | Caldwell et al. / NCEI DOI | **R2-A allow-list integrated**; not legal-grade |
-| NOAA CO-OPS | 2 | Typical U.S. public info | Yes for public products | Requested / good practice | U.S.-centric |
+| NOAA CO-OPS | 2 | Yes (public domain unless annotated otherwise) | Yes for public products with attribution | NOS attribution requested | Cleared for **future adapter** work 2026-12-15; U.S.-centric; not Indonesia primary |
 | CMEMS | 2 + 5 | Yes under licence | Yes with credits/DOIs | Mandatory CMEMS credit | Free account; keep records |
 | GEBCO | 2 (public domain + conditions) | Yes | Yes | Required acknowledgement | Not for navigation |
 | FES2022 elevations | 3 + 5 | Yes (AVISO) | **Raw unmodified grids: no** without CNES auth; derived OK | CNES/AVISO + DOI | Prefer point extracts / derived products |
@@ -72,6 +72,20 @@ A source may carry multiple classes (example: Open-Meteo free API = 4+5-or-none;
 
 - **Confirmed:** BMKG and other agencies contribute NRT stations via IOC SLSMF (IOC policy: **non-commercial**). BMKG open-data portal exists (ODIS catalogue) but **does not** by itself prove redistributable tide API rights.  
 - **Status:** **UNVERIFIED** for national product redistribution; fail closed.
+
+### NOAA CO-OPS (2026-12-15)
+
+- **Primary sources:** [CO-OPS disclaimers](https://tidesandcurrents.noaa.gov/disclaimers.html); [CO-OPS Data Retrieval API](https://api.tidesandcurrents.noaa.gov/api/prod/) (accessed 2026-12-15).  
+- **Finding:** Information on government servers is in the **public domain** unless specifically annotated otherwise and may be used freely; NOS requests attribution when material is reproduced; do not modify content and present it as official government material; preliminary/raw products require caution.  
+- **API notes:** Public HTTPS JSON/XML/CSV; no API key for typical public endpoints; per-request length limits apply.  
+- **Gate outcome:** Class **2** for typical public products. **Adapter coding is license-cleared** as a U.S. reference/validation source. Not a primary Indonesia/SEA observation network.  
+- **Status:** Cleared for implementation; **adapter not yet coded**.
+
+### GOT 5.x (2026-12-15)
+
+- **Listing:** GSFC [Ocean Tide Models](https://earth.gsfc.nasa.gov/geo/data/ocean-tide-models) currently lists GOT4.8, GOT4.10c, GOT5.5, GOT5.5D, GOT5.6 (accessed 2026-12-15).  
+- **Hold:** GOT4.8 README inspection (2026-12-02) must **not** be generalized to GOT5.x. No GOT5.x package README was inspected in this revisit.  
+- **Status:** **Ingest unauthorized** until a specific GOT5.x (or chosen package) README/notice is inspected and recorded.
 
 ## Redistribution checklist (mandatory before enabling a public response path)
 

@@ -100,8 +100,8 @@ This inventory expands the short [provider catalog](provider-catalog.md). Listin
 | License | NASA ESDIS guidance: NASA-sponsored data generally not copyrighted / open; acknowledge NASA; no endorsement implication. Confirm per-package readme. |
 | Classification | **2 Open data** (NASA norms) — confirm package-specific notices |
 | Indonesia/SEA | Global coverage; coarser coastal grids may limit nearshore skill |
-| Docs | https://earth.gsfc.nasa.gov/geo/data/ocean-tide-models ; NASA data use guidance |
-| Design role | Candidate harmonic source under $0 if package notices clear |
+| Docs | https://earth.gsfc.nasa.gov/geo/data/ocean-tide-models ; NASA data use guidance (page lists GOT4.8 / 4.10c / 5.5 / 5.5D / 5.6 as of 2026-12-15) |
+| Design role | Candidate harmonic source under $0 **after** chosen package README is inspected; **ingest hold** until then |
 
 ### A5. DTU tide models (DTU10 / DTU23)
 
@@ -198,11 +198,11 @@ This inventory expands the short [provider catalog](provider-catalog.md). Listin
 | Category | In-situ + official predictions |
 | Coverage | Primarily U.S. and affiliated stations |
 | Access | HTTPS JSON APIs (no key for public endpoints) |
-| License | U.S. government public information norms; attribution good practice |
-| Classification | **2 Open data** (U.S. gov) for typical public products |
+| License | Public domain on government servers unless annotated otherwise; NOS attribution requested ([disclaimers](https://tidesandcurrents.noaa.gov/disclaimers.html), accessed 2026-12-15) |
+| Classification | **2 Open data** (U.S. gov) for typical public products — **cleared 2026-12-15** for adapter work |
 | Indonesia/SEA | **Not** a primary Indonesia source |
-| Docs | https://api.tidesandcurrents.noaa.gov/api/prod/ ; https://tidesandcurrents.noaa.gov/api/ |
-| Design role | Adapter pattern reference / testing |
+| Docs | https://api.tidesandcurrents.noaa.gov/api/prod/ ; https://tidesandcurrents.noaa.gov/disclaimers.html |
+| Design role | License-cleared U.S. adapter reference / validation; not yet implemented |
 
 ### B5. Indonesian national sources (BIG, Pushidrosal, BMKG)
 
