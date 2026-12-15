@@ -106,16 +106,25 @@ Nearest-station lookup and live upstream proxying are **not** implemented.
 | Serving | Parquet catalog when seeded; otherwise static allow-list fallback |
 | Filters | Advanced `bbox` / search filters remain proposals |
 
-### `GET /api/v1/locations/nearest-station`
+### `GET /api/v1/locations/nearest-station` (**implemented**)
 
-| Item | Proposal |
+| Item | Behaviour |
 |---|---|
-| Purpose | Nearest station to a WGS84 point |
+| Purpose | Nearest curated station to a WGS84 point |
 | Required | `latitude`, `longitude` |
-| Optional | `max_distance_km`, `dataset_id` |
-| Response | Station summary + distance |
-| Errors | `404` if none within threshold |
-| Serving | Spatial index when available; haversine scan acceptable for small catalogs |
+| Optional | `max_distance_km` |
+| Response | Station summary + great-circle `distance_km` |
+| Errors | `400 invalid_coordinates` / `invalid_max_distance`; `404 station_not_found` if none within threshold |
+| Serving | Haversine scan over Parquet catalog stations when seeded; otherwise static allow-list |
+
+### `GET /api/v1/tides/constituents` (**implemented**, Track B)
+
+| Item | Behaviour |
+|---|---|
+| Purpose | Inventory of EOT20 ocean-tide constituents in the local model directory |
+| Response | Expected constituent names with `available` flags, DOI/license metadata, warnings |
+| Errors | `503 model_unavailable` when `EOT20_DIR` has no ocean_tides NetCDF files |
+| Serving | Local filesystem only |
 
 ## Serving strategy summary
 

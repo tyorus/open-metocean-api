@@ -58,8 +58,10 @@ open_metocean_api/
 | GET | `/health`, `/api/v1/health` | Liveness |
 | GET | `/api/v1/stations` | Allow-list / catalog |
 | GET | `/api/v1/stations/{station_id}` | Station detail |
+| GET | `/api/v1/locations/nearest-station` | Nearest curated station |
 | GET | `/api/v1/sea-level/observations` | Local UHSLC series only |
 | GET | `/api/v1/tides/predictions` | Local EOT20 synthesis |
+| GET | `/api/v1/tides/constituents` | Local EOT20 constituent inventory |
 
 ## CLI
 

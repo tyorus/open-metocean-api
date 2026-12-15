@@ -7,10 +7,29 @@ from pathlib import Path
 
 from fastapi import APIRouter, Depends, Query
 
+from open_metocean_api.adapters.eot20.constants import (
+    EOT20_CONSTITUENTS,
+    EOT20_DATASET_ID,
+    EOT20_DOI,
+    EOT20_LICENSE_NAME,
+    EOT20_LICENSE_URL,
+    EOT20_MODEL_VERSION,
+    EOT20_NATIVE_AMP_UNIT,
+    EOT20_PHASE_UNIT,
+    EOT20_PROVIDER_ID,
+    EOT20_SOURCE_URL,
+    EOT20_WARNINGS,
+)
+from open_metocean_api.adapters.eot20.grid import (
+    list_available_constituents,
+    resolve_ocean_tides_dir,
+)
 from open_metocean_api.api.deps import get_catalog, get_settings_from_app
 from open_metocean_api.application.predictions import PredictionService
 from open_metocean_api.config import Settings
+from open_metocean_api.core.exceptions import AppError
 from open_metocean_api.infrastructure.catalog import CatalogRepository
+from open_metocean_api.schemas.constituents import ConstituentInfoResponse, TideConstituentsResponse
 from open_metocean_api.schemas.predictions import (
     ConstituentAmplitudeResponse,
     PredictionPointResponse,
@@ -27,6 +46,44 @@ def _prediction_service(
     return PredictionService(
         catalog=catalog,
         eot20_dir=Path(settings.eot20_dir),
+    )
+
+
+@router.get("/tides/constituents", response_model=TideConstituentsResponse)
+def list_tide_constituents(
+    settings: Settings = Depends(get_settings_from_app),
+) -> TideConstituentsResponse:
+    """List EOT20 ocean-tide constituents available in the local model directory."""
+    try:
+        ocean_dir = resolve_ocean_tides_dir(Path(settings.eot20_dir))
+    except FileNotFoundError as exc:
+        raise AppError(
+            "model_unavailable",
+            (
+                "Local EOT20 ocean_tides dataset not found. "
+                "Run open-metocean prepare-eot20 (or point EOT20_DIR at a fixture)."
+            ),
+            status_code=503,
+            details={"eot20_dir": str(settings.eot20_dir)},
+        ) from exc
+    available = set(list_available_constituents(ocean_dir))
+    constituents = [
+        ConstituentInfoResponse(name=name, available=name in available)
+        for name in EOT20_CONSTITUENTS
+    ]
+    return TideConstituentsResponse(
+        provider_id=EOT20_PROVIDER_ID,
+        dataset_id=EOT20_DATASET_ID,
+        model_version=EOT20_MODEL_VERSION,
+        doi=EOT20_DOI,
+        source_url=EOT20_SOURCE_URL,
+        license_name=EOT20_LICENSE_NAME,
+        license_url=EOT20_LICENSE_URL,
+        amplitude_native_unit=EOT20_NATIVE_AMP_UNIT,
+        phase_unit=EOT20_PHASE_UNIT,
+        constituents=constituents,
+        count_available=len(available),
+        warnings=list(EOT20_WARNINGS),
     )
 
 
