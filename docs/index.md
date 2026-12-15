@@ -12,7 +12,7 @@ Implemented in this repository:
 - `GET /health` and `GET /api/v1/health`
 - R2-A UHSLC adapter (allow-listed SEA stations), local Parquet storage, Parquet catalog
 - Track B EOT20 harmonic predictions from local constituents
-- `GET /api/v1/stations`, `GET /api/v1/stations/{station_id}`, `GET /api/v1/sea-level/observations`, `GET /api/v1/tides/predictions`
+- `GET /api/v1/stations`, `GET /api/v1/stations/{station_id}`, `GET /api/v1/locations/nearest-station`, `GET /api/v1/sea-level/observations`, `GET /api/v1/tides/predictions`, `GET /api/v1/tides/constituents`
 - Typed domain models and a provider protocol
 - Automated fixture-based tests and CI configuration
 
@@ -26,12 +26,13 @@ Not implemented:
 
 | Section | Contents |
 |---|---|
+| [North star](project/north-star.md) | Project goal and owner authorization for continuing work |
 | [Getting started](getting-started/overview.md) | Local install and current capabilities |
 | [Architecture](architecture/overview.md) | Modular layout, core engine, providers, data flow, [storage and processing](architecture/storage-and-processing.md) |
 | [Data](data/scientific-data-model.md) | Canonical model, provenance, quality, [provider catalog](data/provider-catalog.md), [source inventory](data/source-inventory.md), [licensing](data/licensing-and-redistribution.md), [Indonesia/SEA](data/indonesia-southeast-asia-coverage.md) |
 | [Processing](processing/overview.md) | Normalization and scientific validation principles |
 | [API](api/overview.md) | HTTP conventions and resource shapes |
-| Repository-only documentation | Architecture decision records (ADRs 0001–0012) and contributor/development guides (testing, provider development, UHSLC/EOT20 acquisition) are maintained in the repository under `docs/adr/` and `docs/development/` and are not part of this website. Internal project reports and roadmaps are private maintainer documents and are not published. |
+| Repository-only documentation | Architecture decision records (ADRs 0001–0013) and contributor/development guides (testing, provider development, UHSLC/EOT20 acquisition) are maintained in the repository under `docs/adr/` and `docs/development/` and are not part of this website. |
 
 ## Published documentation site
 

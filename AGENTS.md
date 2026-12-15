@@ -142,7 +142,7 @@ owner before publishing.
 | Licensing | `docs/data/licensing-and-redistribution.md` |
 | ADRs (public technical/scientific only; classify per ADR) | `docs/adr/README.md` |
 | API proposals | `docs/api/overview.md`, `docs/api/conventions.md` |
-| Roadmap | `docs/project/implementation-roadmap.md` (private maintainer document under the policy above; not public technical documentation) |
+| North star / goal | `docs/project/north-star.md` |
 | Contributing | `CONTRIBUTING.md` |
 | Security | `SECURITY.md` |
 

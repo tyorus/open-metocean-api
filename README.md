@@ -27,8 +27,8 @@ The repository includes a runnable FastAPI foundation with:
 - Health endpoints
 - UHSLC Research Quality hourly observation acquisition for a curated Indonesia/SEA allow-list
 - Local Parquet storage + Parquet catalog (stations, ingest state, provenance)
-- `GET /api/v1/stations` and `GET /api/v1/sea-level/observations` (serves **local** data only)
-- Local EOT20 harmonic predictions via `GET /api/v1/tides/predictions`
+- `GET /api/v1/stations`, `GET /api/v1/locations/nearest-station`, and `GET /api/v1/sea-level/observations` (serves **local** data only)
+- Local EOT20 harmonic predictions via `GET /api/v1/tides/predictions` and constituent inventory via `GET /api/v1/tides/constituents`
 - Automated fixture-based tests and CI
 
 Not implemented yet: GOT/FES/TPXO, NOAA adapter, cloud deployment, authentication, or billing.
@@ -74,6 +74,7 @@ Published site (GitHub Pages, built with Zensical): **https://tyorus.github.io/o
 | Topic | Link |
 |---|---|
 | Docs home | [docs/index.md](docs/index.md) |
+| North star | [docs/project/north-star.md](docs/project/north-star.md) |
 | UHSLC acquisition | [docs/development/uhslc-acquisition.md](docs/development/uhslc-acquisition.md) |
 | Architecture | [docs/architecture/overview.md](docs/architecture/overview.md) |
 | Scientific data model | [docs/data/scientific-data-model.md](docs/data/scientific-data-model.md) |

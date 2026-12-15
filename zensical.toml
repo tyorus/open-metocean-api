@@ -11,6 +11,7 @@ copyright = "Copyright &copy; 2026 Open Metocean API contributors"
 
 nav = [
   { "Home" = "index.md" },
+  { "North star" = "project/north-star.md" },
   { "Getting started" = "getting-started/overview.md" },
   { "Architecture" = [
     { "Overview" = "architecture/overview.md" },
@@ -89,12 +90,6 @@ glob = [
     "analysis/**",
     "adr/**",
     "development/**",
-    "project/implementation-roadmap.md",
-    "project/phase-01-completion-report.md",
-    "project/r1-source-clearance-and-decision-gate.md",
-    "project/r2a-completion-report.md",
-    "project/r2a-owner-review.md",
-    "project/track-b-eot20-completion-report.md",
 ]
 
 [project.plugins.mkdocstrings]
